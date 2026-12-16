@@ -16,4 +16,4 @@ Verification in the build (run 49450897886 of `windows portable build`, and cand
 - **Compiled cache:** the cached zips and cached installers are built from a converged compiled cache.
 - **Installers:** built but not installed or uninstalled in CI for this release (the `poc installer e2e` workflow was not run).
 
-Known issue: on Windows, a single MD5 update of 2^31 blocks (128 GiB) or more uses a truncated block count. This is fixed in racket `ac9a1bff4c` and will be in a later release.
+Known issue: on Windows ARM64, a single MD5 update of more than 2^32 blocks (more than 256 GiB in one call) gives a wrong digest without an error, because the AArch64 kernel counts blocks in 32 bits. x86_64 is not affected. This is fixed in racket `f8a4a5ec2e` and will be in a later release. (An earlier version of these notes described this as a problem at 2^31 blocks, fixed by `ac9a1bff4c`. That was wrong: `ac9a1bff4c` does not change behaviour.)

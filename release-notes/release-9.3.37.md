@@ -20,4 +20,4 @@ Verification:
 - **BLAKE3 on Windows:** CI Win run 49562690030 of CutieDeng/racket, on the same source commit, ran the C self-test with the BLAKE3 mode tests on CS x86_64, BC x86_64 and CS AArch64. All three jobs passed.
 - **Installers:** built but not installed or uninstalled in CI for this release (the `poc installer e2e` workflow was not run).
 
-Known issue: on Windows, a single MD5 update of 2^31 blocks (128 GiB) or more uses a truncated block count. This is fixed in racket `ac9a1bff4c` and will be in a later release.
+Known issue: on Windows ARM64, a single MD5 update of more than 2^32 blocks (more than 256 GiB in one call) gives a wrong digest without an error, because the AArch64 kernel counts blocks in 32 bits. x86_64 is not affected. This is fixed in racket `f8a4a5ec2e` and will be in a later release. (An earlier version of these notes described this as a problem at 2^31 blocks, fixed by `ac9a1bff4c`. That was wrong: `ac9a1bff4c` does not change behaviour.)
