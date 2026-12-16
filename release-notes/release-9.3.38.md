@@ -6,6 +6,8 @@ Changes in this release (all AArch64 crypto; x86_64 code is unchanged from 9.3.3
 
 The Windows packaging itself is unchanged from 9.3.37.
 
+Other platforms in this release: deb and rpm are published as usual. The Homebrew bottles (`racket@9` in CutieDeng/homebrew-racket) were published by hand, because GitHub assigned the macOS bottle job no runner: the Linux arm64 and x86_64 bottles come from CI, and the macOS bottle was built on macOS 27 (`arm64_golden_gate`). On macOS 26, `brew install` and `brew upgrade` build from source.
+
 Artifacts (each in an `x86_64` and an `arm64` version; pick the one for your machine):
 
 - **`racket9-9.3.38.1-windows-<arch>-cached.zip` (recommended for portable use)**: the portable tree with everything precompiled in-tree, so it works at any extraction path. No installation, no registry, delete to remove.
