@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts the Windows tests of the tip of v9.3-dev of CutieDeng/racket, unless
-# that commit has a run already. Run it in a clone of this repository after a
+# that commit has a run already or says SKIP-CI. Run it in a clone of this repository after a
 # push of v9.3-dev; it needs only the right to push here.
 #
 # It pushes a commit without changes to the branch racket-ci-request, which
