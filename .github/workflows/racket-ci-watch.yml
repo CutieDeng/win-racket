@@ -3,6 +3,10 @@
 # racket-ci.yml already has a run for that commit. The racket repository
 # has no part in this: it is only read, and needs no workflow or token.
 #
+# A push to the branch racket-ci-request starts the check at once; that is
+# what racket-ci-request.sh does, to be run after a push of v9.3-dev. The
+# schedule is for pushes without it; GitHub can delay or drop scheduled runs.
+#
 # A run counts by its name, "racket <full commit id>", also when it failed
 # or was started by hand. To test a commit again, re-run it in Actions.
 # Commits that are pushed between two checks are covered by the last one.
@@ -13,6 +17,9 @@
 name: start racket regression tests
 
 on:
+  push:
+    branches:
+      - racket-ci-request
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
