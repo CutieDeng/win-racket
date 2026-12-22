@@ -3,7 +3,8 @@
 # aarch64, BC 3m on x86_64) and runs the librktcrypto kernel gates and the
 # racket test suites. It publishes nothing.
 #
-# Start it by hand: Actions, "racket regression tests", Run workflow.
+# racket-ci-watch.yml starts it for each new tip of v9.3-dev. For another commit,
+# start it by hand: Actions, "racket regression tests", Run workflow.
 #
 # A push to main that changes this file also starts build-windows-portable.yml,
 # which rebuilds and overwrites the assets of the published release. Put
